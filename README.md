@@ -48,4 +48,5 @@ Routing Traffic To Healthy EC2
 *  private subnet 2 CIDR = 10.0.4.0/24
 #  Created Internet Gateway and Route Table 
   - Added route in route table of internet gateway and also associated the public subntes.
-  ![]("ss-1.png")
+  ## Image of VPC Structure
+ ![](img-1.png)
