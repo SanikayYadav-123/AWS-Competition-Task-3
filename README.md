@@ -2,20 +2,6 @@
 
 
 
-## Implementation requirements
-• Create a custom VPC with CIDR 10.0.0.0/16.
-• Create one public subnet with CIDR 10.0.1.0/24.
-• Create two private subnets in different Availability Zones: 10.0.2.0/24 and 10.0.3.0/24. Use these for the RDS DB subnet
-group.
-• Create and attach an Internet Gateway. Configure the public route table with a default route to the Internet Gateway.
-• Launch an Ubuntu EC2 instance in the public subnet and configure the approved access method.
-• Install Apache (or another approved web server) and publish a customized HTML page displaying the participant's name
-and competition identifier.
-• Create an Amazon RDS MySQL database using the private DB subnet group. Keep public accessibility disabled.
-• Configure the RDS security group to allow TCP port 3306 only from the EC2 security group.
-• Connect to RDS from EC2. Create database company_db, create a customers table, insert at least two records and
-retrieve them.
-
 # Architecture 
 ```text
       VPC
@@ -48,5 +34,54 @@ Routing Traffic To Healthy EC2
 *  private subnet 2 CIDR = 10.0.4.0/24
 #  Created Internet Gateway and Route Table 
   - Added route in route table of internet gateway and also associated the public subntes.
-  ## Image of VPC Structure
- ![](img-1.png)
+
+### Screenshot 1 – VPC Architecture
+
+
+ ![](ss-1.png)
+
+ # Step 2
+ ## Deployed two EC2 Instances In two public Subnets Across two availability zones
+
+ ### Screenshot 2 – 2 EC2 Deployment In two public subntes
+
+ ![](ss-2.png)
+
+ # Step 3 
+ ## Created  Application Load Balancer in Public subnets
+ ### Screenshot 3 – Created ALB
+
+ ![](ss-3.png)
+
+ # Step 4
+ ## Created Target group to include that ec2 instances as targets to which ALB distributes the incomming traffic  and configured an HTTP health check using the application health path
+
+## Also Configured the ALB security group to accept HTTP traffic from the internet. Configure the EC2 security group to accept application traffic only from the ALB security group.
+
+ ### Screenshot 4 – ALB Security Group
+
+ ![](ss-4.png)
+
+
+# Step 5
+## Configured Amazon RDS for Multi-AZ deployment and kept it private. Used the appropriate DB subnet group spanning the required Availability Zones.
+
+ ### Screenshot 5 – RDS Fro task 3
+
+ ![](ss-5.png)
+
+
+# Step 6
+## Accessed EC2 instances using ALB DNS 
+** ALB DNS: ** http://task-3-alb-688325028.us-east-2.elb.amazonaws.com/
+
+ ### Screenshot 6 – Accessed EC2 instances using ALB DNS
+
+ ![](ss-6.jpeg)
+
+
+# step 7 
+##  Stoped the web service on one EC2 instance  and verified that the ALB stops routing requests
+## to the unhealthy target while the healthy target continues serving traffic.
+
+# Task Completed 
